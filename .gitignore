@@ -1,0 +1,20 @@
+# Build-Ergebnisse
+/fairymax
+/shamax
+/maxqi
+/fairymax.6.gz
+*.o
+!windows/fres.o
+
+# Pakete aus "make dist"
+/fairymax-*.tar
+/fairymax-*.tar.gz
+/Fairy-Max/
+
+# Hash-Dateien der Engine
+*.hash
+!data/makruk.hash
+
+# macOS und Editor
+.DS_Store
+*~
