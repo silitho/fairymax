@@ -114,6 +114,18 @@ Ke8
 
 `fairymax [NUMBER] [INI_FILE]`: the number sets the hash table size (2 to the power of NUMBER entries), the file replaces `fmax.ini`. A variant name cannot be given here. `fairymax -v` prints the version.
 
+## Data files
+
+| File in `data/` | Purpose |
+|---|---|
+| `fmax.ini` | pieces and variants for Fairy-Max and ShaMax |
+| `qmax.ini` | pieces and setup for MaxQi, the Xiangqi (Chinese chess) engine built from `maxqi.c` |
+| `makruk.hash` | scored positions that help with difficult Makruk mates, loaded with the variant `makruk` |
+| `fairymax.eng` | XBoard plugin file: registers Fairy-Max and lists its variants |
+| `shamax.eng` | XBoard plugin file for ShaMax, the Shatranj build (`-DSHATRANJ`) |
+| `maxqi.eng` | XBoard plugin file for MaxQi |
+| `logo.png` | engine logo shown by XBoard |
+
 ## Changes in this fork
 
 This fork reports the version `5.0b-1`, so it can be told apart from the original `5.0b`. See [changelog](changelog).
