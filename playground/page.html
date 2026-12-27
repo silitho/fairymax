@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fairy-Max Playground</title>
+<style>
+/*STYLE*/
+</style>
+</head>
+<body>
+<header>
+  <h1>Fairy-Max Playground</h1>
+  <p>Schach und Capablanca-Schach gegen Fairy-Max 5.0b-2, direkt im Browser</p>
+</header>
+<main>
+  <section id="boardwrap">
+    <div id="board" role="grid" aria-label="Schachbrett"></div>
+    <div id="promo" hidden></div>
+    <p id="status" aria-live="polite"></p>
+  </section>
+  <aside>
+    <div class="controls">
+      <label>Variante
+        <select id="variant">
+          <option value="normal">Schach</option>
+          <option value="capablanca">Capablanca (10×8)</option>
+        </select>
+      </label>
+      <label>Du spielst
+        <select id="color">
+          <option value="w">Weiß</option>
+          <option value="b">Schwarz</option>
+          <option value="both">beide Seiten</option>
+          <option value="none">keine (Engine gegen sich)</option>
+        </select>
+      </label>
+      <label>Stärke
+        <select id="level">
+          <option value="1">sehr leicht (1 Halbzug)</option>
+          <option value="4">leicht (4 Halbzüge)</option>
+          <option value="t15" selected>mittel (meist 2 s)</option>
+          <option value="t60">stark (meist 8 s, selten über 30 s)</option>
+        </select>
+      </label>
+    </div>
+    <div class="buttons">
+      <button id="new">Neue Partie</button>
+      <button id="undo">Zug zurück</button>
+      <button id="flip">Brett drehen</button>
+      <button id="now">Engine-Zug</button>
+    </div>
+    <p id="engine"></p>
+    <ol id="moves"></ol>
+    <p class="hint" id="hint"></p>
+  </aside>
+</main>
+<footer>
+  Engine: <a href="https://github.com/silitho/fairymax">Fairy-Max</a> von H.G. Muller (gemeinfrei),
+  mit <a href="https://emscripten.org">Emscripten</a> nach WebAssembly übersetzt
+  (MIT-Lizenz, enthält musl libc, ebenfalls MIT).
+  <details><summary>Lizenztexte</summary><pre>/*LICENSES*/</pre></details>
+</footer>
+<script type="text/js-worker" id="engine-src">
+/*ENGINE*/
+</script>
+<script>
+/*RULES*/
+</script>
+<script>
+/*UI*/
+</script>
+</body>
+</html>
