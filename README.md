@@ -93,6 +93,8 @@ p
 
 The reverse order does not work, because `new` loads normal chess again. Other names include `gothic` and `shatranj`. All of them are listed in `data/fmax.ini` on the lines starting with `Game:`.
 
+If the engine answers `telluser variant NAME not supported`, that name is not defined in `fmax.ini`.
+
 ## Setting up a position
 
 ```
@@ -117,7 +119,3 @@ Ke8
 `MaxMoves` and `TimeInc` are now initialized. Without this, a build with Apple clang at `-O1` or higher answered `resign { refuses own move }` instead of moving, unless `st` or `level` had been sent first.
 
 `option Clear Hash` now clears the whole hash table, not just its first entry.
-
-## Known issues
-
-- `telluser variant NAME not supported`: the name is not defined in `fmax.ini`.
