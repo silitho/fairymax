@@ -185,7 +185,11 @@ Pressing OK will save the position with the latest score from the analysis,
 while typing a number will assign that number of centi-Pawn to the position
 instead.
 
+=back
+
 =head1 FILES
+
+=over 8
 
 =item B<fmax.ini>
 

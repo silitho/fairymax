@@ -1,6 +1,6 @@
 # Fairy-Max
 
-Fairy-Max is a small chess and chess-variant engine by H.G. Muller. It speaks the XBoard (WinBoard) protocol and can also be used directly in a terminal. This repository is a fork of [RMKirkpatrick/fairymax](https://github.com/RMKirkpatrick/fairymax), version 5.0b-1.
+Fairy-Max is a small chess and chess-variant engine by H.G. Muller. It speaks the XBoard (WinBoard) protocol and can also be used directly in a terminal. This repository is a fork of [RMKirkpatrick/fairymax](https://github.com/RMKirkpatrick/fairymax), version 5.0b-2.
 
 The plain-text [README](README) holds the original notes by H.G. Muller.
 
@@ -130,8 +130,18 @@ Ke8
 
 ## Changes in this fork
 
-This fork reports the version `5.0b-1`, so it can be told apart from the original `5.0b`. See [changelog](changelog).
+This fork reports the version `5.0b-2`, so it can be told apart from the original `5.0b`. See [changelog](changelog).
 
 `MaxMoves` and `TimeInc` are now initialized. Without this, a build with Apple clang at `-O1` or higher answered `resign { refuses own move }` instead of moving, unless `st` or `level` had been sent first.
 
 `option Clear Hash` now clears the whole hash table, not just its first entry.
+
+Since `5.0b-2`:
+
+- `make` also works with current compilers (`-std=gnu89` in the Makefile).
+- `memory` with 2048 MB or more no longer hangs.
+- With no time left, or with `go` before `new`, the engine moves instead of resigning.
+- Long values for `option` settings no longer overflow their buffers.
+- Two out-of-bounds reads in the piece tables are fixed.
+- A stalemate reached by `go` is reported as stalemate.
+- The man page source has no formatting errors.

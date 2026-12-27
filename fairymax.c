@@ -21,7 +21,7 @@
      /*****************************************************************/
 
 #define MULTIPATH
-#define VERSION "5.0b-1"
+#define VERSION "5.0b-2"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -444,7 +444,7 @@ void InitGame()
  K=BW;W(K--)
  {b[K]=oo[K+16]+16;b[K+(BH-1)*16]=oo[K];b[K+16*pRank]=18;b[K+(BH-1-pRank)*16]=1; /* initial board setup*/
   pl[oo[K+16]+16]++;pl[oo[K]]++;pl[18]++;pl[1]++;
-  if(w[oo[K+16]+16] == -1)pl[oo[K+16]+16]=1;
+  if(w[oo[K+16]] == -1)pl[oo[K+16]+16]=1;
   if(w[oo[K]] == -1)pl[oo[K]]=1;
   L=BH;W(L--)b[16*L+K+513]=(K-BW/2+hill/2.)*(K-BW/2+hill/2.)+(L-(BH-1)/2.)*(L-(BH-1)/2.),pt[16*L+K]=0; /* center-pts table   */
   pt[K+16]=pt[K+32]=pt[K+(BH-3)*16]=pt[K+(BH-2)*16]=64;pt[K+16*zone]=6-128;pt[K+(BH-1-zone)*16]=5-128; /* promotion bonus & piece upgrade */
@@ -634,6 +634,7 @@ int main(int argc, char **argv)
         MaxTime  = 10000;  /* 10 sec */
         MaxMoves = 1;      /* was uninitialized: MaxTime per move */
         TimeInc  = 0;      /* was uninitialized */
+        TimeLeft = MaxTime; /* allow "go" before the first "new" */
         MaxDepth = 30;     /* maximum depth of your search */
 
         for (;;) {
@@ -663,6 +664,7 @@ int main(int argc, char **argv)
                         m = MovesLeft<=0 ? 40 : MovesLeft;
                         t3 = (TimeLeft+(m-1)*TimeInc)/(m+2);
                         tlim = (0.6-0.06*(BW-8))*t3; t3 *= 3; t3 -= 32;
+                        if(t3 < 50) t3 = 50; // no time left: still finish a shallow search and move
                         if(tlim>TimeLeft/15) tlim = TimeLeft/15;
 printf("# %d+%d pieces, centr = (%d,%d) R=%d\n", N&63, N>>8, centr[wk], centr[bk], R);
                         if(bareK|RR>4^R>4) // with bare King or after switching on or off null move
@@ -698,6 +700,7 @@ printf("# promo = %d (%c) GT = %d\n", prom, piecename[prom]+'`', GT);
                             } else if(PrintResult(Side, Computer))
                                 Computer = EMPTY;
                         } else {
+                            for(i=0;i<=U;i++)if(A[i].D<99)A[i].K=0; // clear hash, so the result test searches afresh
                             if(!PrintResult(Side, Computer))
                                 printf("resign { refuses own move }\n");
                             Computer = EMPTY;
@@ -736,9 +739,10 @@ printf("# promo = %d (%c) GT = %d\n", prom, piecename[prom]+'`', GT);
 			continue;
                 }
                 if (!strcmp(command, "memory")) {
-                        int mem, mask;
-			sscanf(line+6, "%d", &mem); mem = (mem*1024*1024)/12; // max nr of hash entries
-			mask = 0x3FFFFFF; while(mask > mem) mask >>= 1;
+                        int mem = -1, mask; long long entries;
+			sscanf(line+6, "%d", &mem); if(mem < 0) continue;
+			entries = (long long)mem*1024*1024/12; // max nr of hash entries (64 bit: no overflow)
+			mask = 0x3FFFFFF; while(mask > entries) mask >>= 1;
 			if(mask != U) {
 			    free(A); U = mask;
 			    A = (struct _ *) calloc(U+1, sizeof(struct _));
@@ -860,17 +864,17 @@ printf("# promo = %d (%c) GT = %d\n", prom, piecename[prom]+'`', GT);
 			continue;
                }
 		if (!strcmp(command, "option")) {
-			int i; static char filename[80];
+			int i; static char filename[256];
 			if(sscanf(line+7, "Resign=%d", &Resign) == 1) continue;
 			if(sscanf(line+7, "Resign Threshold=%d", &Threshold) == 1) continue;
-			if(sscanf(line+7, "Ini File=%s", filename) == 1) {
+			if(sscanf(line+7, "Ini File=%255s", filename) == 1) {
 				inifile = filename; continue;
 			}
 			if(sscanf(line+7, "Clear Hash%c", &c) == 1) for(i=0; i<=U; i++) A[i].K = 0;
 			if(sscanf(line+7, "Info%c", &c) == 1) printf("telluser %s\n", info+3);
 			if(sscanf(line+7, "MultiVariation Margin=%d", &margin) == 1) continue;
-			if(sscanf(line+7, "Variant fairy selects=%s", selectedFairy+6) == 1) continue;
-			if(sscanf(line+7, "Makruk rules=%s", Cambodian) == 1) continue;
+			if(sscanf(line+7, "Variant fairy selects=%73s", selectedFairy+6) == 1) continue;
+			if(sscanf(line+7, "Makruk rules=%79s", Cambodian) == 1) continue;
 			if(sscanf(line+7, "Claim draw after=%d", &drawMoves) == 1) continue;
 			if(sscanf(line+7, "Automatic persistent-hash dialog=%d", &popup) == 1) continue;
 			if(sscanf(line+7, "Save in hash file%c", &c) == 1 && Computer == ANALYZE) {
@@ -990,7 +994,7 @@ printf("# promo = %d (%c) GT = %d\n", prom, piecename[prom]+'`', GT);
                                             break;
                                         }
                                         pl[BLACK+WHITE-color]++;pl[p+color]++;
-                                        if(w[p+color] == -1)pl[p+color]=1; // fake we have one if value = -1, to thwart extinction condition
+                                        if(w[p] == -1)pl[p+color]=1; // fake we have one if value = -1, to thwart extinction condition
                                         continue;
                                     }
                                 }

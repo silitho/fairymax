@@ -250,3 +250,12 @@
           * Initialize MaxMoves and TimeInc: the engine could resign
           instead of moving when built with optimization
           * Option Clear Hash clears the whole hash table
+
+27/12/2026 Version 5.0b-2 (fork silitho/fairymax)
+          * Makefile compiles with -std=gnu89, as current compilers need it
+          * memory command no longer hangs for 2048 MB or more
+          * Move instead of resigning when there is no time left
+          * Limit the length of option values
+          * Fix out-of-bounds reads of the piece values
+          * Report stalemate after a go command in a stalemate position
+          * Fix formatting errors in the man page
