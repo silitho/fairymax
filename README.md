@@ -1,0 +1,122 @@
+# Fairy-Max
+
+Fairy-Max is a small chess and chess-variant engine by H.G. Muller. It speaks the XBoard (WinBoard) protocol and can also be used directly in a terminal. This repository is a fork of [RMKirkpatrick/fairymax](https://github.com/RMKirkpatrick/fairymax), version 5.0b.
+
+The plain-text [README](README) holds the original notes by H.G. Muller.
+
+## Build
+
+The instructions below were tested on macOS (Apple Silicon, Apple clang).
+
+```bash
+gcc -std=gnu89 -O2 -w fairymax.c -o data/fairymax
+```
+
+- `-std=gnu89`: the source is written in old-style C.
+- `-w`: hides compiler warnings.
+
+The engine reads its piece and variant definitions from `fmax.ini`. By default it looks in the current directory, so the command above puts the program next to `data/fmax.ini`.
+
+To start the engine from any directory, set the location of the data files when you build (the path must not contain spaces):
+
+```bash
+gcc -std=gnu89 -O2 -w -DFAIRYDIR="\"$(pwd)/data\"" fairymax.c -o fairymax
+```
+
+Use the `fmax.ini` from this repository. It has to match the program version.
+
+## Run
+
+```bash
+cd data && ./fairymax
+```
+
+A first game (you play White, the engine plays Black):
+
+```
+new
+e2e4
+p
+quit
+```
+
+## Entering moves
+
+Give the start square and the target square: `e2e4`, `g1f3`. Castle by moving the king: `e1g1`. To promote, add the piece letter as a fifth character: `a7a8n` (knight). Without a letter you get a queen.
+
+## Reading the board (`p`)
+
+The engine prints its own piece symbols. Rank 8 is at the top, rank 1 at the bottom. Ignore the empty rows below the board.
+
+| Piece | White | Black |
+|---|---|---|
+| King | `K` | `n` |
+| Queen | `W` | `w` |
+| Rook | `E` | `e` |
+| Bishop | `R` | `r` |
+| Knight | `B` | `b` |
+| Pawn | `*` | `+` |
+
+This table applies to normal chess from the initial position. Variants and positions set up with `edit` can show other symbols.
+
+## Commands
+
+| Command | Effect |
+|---|---|
+| `new` | new game of normal chess, engine plays Black |
+| `p` | show the board |
+| `force` | engine plays neither side, you move for both |
+| `go` | engine takes the side to move |
+| `white` / `black` | give White or Black the move, engine plays the other side |
+| `undo` / `remove` | take back one half-move or one full move |
+| `hint` | suggest a move |
+| `st N` | nominal time of N seconds per move |
+| `sd N` | limit the search depth |
+| `level MOVES MINUTES INCREMENT` | time control, for example `level 40 5 0` |
+| `time N` | remaining time in centiseconds |
+| `post` / `nopost` | show or hide thinking output |
+| `variant NAME` | load a variant |
+| `edit` | set up a position (see below) |
+| `memory N` | hash table size in MB |
+| `option Name=Value` | `Resign`, `Resign Threshold`, `Ini File` |
+| `ping N`, `protover N`, `quit` | protocol commands and exit |
+
+## Variants
+
+Enter `new` first, then `variant`:
+
+```
+new
+variant capablanca
+p
+```
+
+The reverse order does not work, because `new` loads normal chess again. Other names include `gothic` and `shatranj`. All of them are listed in `data/fmax.ini` on the lines starting with `Game:`.
+
+## Setting up a position
+
+```
+new
+edit
+#
+Ke1
+Qd1
+c
+Ke8
+.
+```
+
+`#` clears the board, `c` switches the color (White comes first), `.` ends the input. The engine then plays neither side; enter `go` to make it move.
+
+## Command line arguments
+
+`fairymax [NUMBER] [INI_FILE]`: the number sets the hash table size (2 to the power of NUMBER entries), the file replaces `fmax.ini`. A variant name cannot be given here. `fairymax -v` prints the version.
+
+## Changes in this fork
+
+`MaxMoves` and `TimeInc` are now initialized. Without this, a build with Apple clang at `-O1` or higher answered `resign { refuses own move }` instead of moving, unless `st` or `level` had been sent first.
+
+## Known issues
+
+- `option Clear Hash` does not clear the whole table. Restart the engine instead.
+- `telluser variant NAME not supported`: the name is not defined in `fmax.ini`.
