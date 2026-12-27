@@ -4,6 +4,10 @@ Fairy-Max is a small chess and chess-variant engine by H.G. Muller. It speaks th
 
 The plain-text [README](README) holds the original notes by H.G. Muller.
 
+## Play with a graphical interface
+
+You can also play games with Fairy-Max in the browser, without installing anything: [fairymax-playground.silitho.workers.dev](https://fairymax-playground.silitho.workers.dev). Choose Fairy-Max for White or Black in the **New game** dialog, or select it in the **Engine** tab for analysis. There Fairy-Max plays standard chess and Capablanca chess. The source is in [silitho/fairymax-Playground](https://github.com/silitho/fairymax-Playground), a fork of fairyground.
+
 ## Build
 
 The instructions below were tested on macOS (Apple Silicon, Apple clang). On Linux (Ubuntu 24.04, GCC and Clang), `make` and `make install` were tested.
