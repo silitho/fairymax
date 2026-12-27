@@ -1,12 +1,12 @@
 # Fairy-Max
 
-Fairy-Max is a small chess and chess-variant engine by H.G. Muller. It speaks the XBoard (WinBoard) protocol and can also be used directly in a terminal. This repository is a fork of [RMKirkpatrick/fairymax](https://github.com/RMKirkpatrick/fairymax), version 5.0b-2.
+Fairy-Max is a small chess and chess-variant engine by H.G. Muller. It speaks the XBoard (WinBoard) protocol and can also be used directly in a terminal. This repository is a fork of [RMKirkpatrick/fairymax](https://github.com/RMKirkpatrick/fairymax), version 5.0b-3.
 
 The plain-text [README](README) holds the original notes by H.G. Muller.
 
 ## Build
 
-The instructions below were tested on macOS (Apple Silicon, Apple clang).
+The instructions below were tested on macOS (Apple Silicon, Apple clang). On Linux (Ubuntu 24.04, GCC and Clang), `make` and `make install` were tested.
 
 ```bash
 gcc -std=gnu89 -O2 -w fairymax.c -o data/fairymax
@@ -24,6 +24,24 @@ gcc -std=gnu89 -O2 -w -DFAIRYDIR="\"$(pwd)/data\"" fairymax.c -o fairymax
 ```
 
 Use the `fmax.ini` from this repository. It has to match the program version.
+
+## Install
+
+```bash
+make
+sudo make install
+```
+
+This installs `fairymax`, `shamax` and `maxqi` to `/usr/local/bin`, their data files to `/usr/local/share/games/fairymax`, the man page and the XBoard plugin files. `sudo make uninstall` removes them.
+
+To install somewhere else, give the same `prefix` to both commands, because the location of the data files is built into the programs. The path must not contain spaces. If you already ran `make` with another `prefix`, run `make clean` first.
+
+```bash
+make prefix="$HOME/.local"
+make install prefix="$HOME/.local"
+```
+
+`make` also builds the man page and needs `pod2man`, which comes with Perl.
 
 ## Run
 
@@ -130,7 +148,7 @@ Ke8
 
 ## Changes in this fork
 
-This fork reports the version `5.0b-2`, so it can be told apart from the original `5.0b`. See [changelog](changelog).
+This fork reports the version `5.0b-3`, so it can be told apart from the original `5.0b`. See [changelog](changelog).
 
 `MaxMoves` and `TimeInc` are now initialized. Without this, a build with Apple clang at `-O1` or higher answered `resign { refuses own move }` instead of moving, unless `st` or `level` had been sent first.
 
@@ -145,3 +163,8 @@ Since `5.0b-2`:
 - Two out-of-bounds reads in the piece tables are fixed.
 - A stalemate reached by `go` is reported as stalemate.
 - The man page source has no formatting errors.
+
+Since `5.0b-3`:
+
+- MaxQi: `memory` with 2048 MB no longer hangs, and `memory 0` no longer crashes.
+- MaxQi: the time control variables are initialized.

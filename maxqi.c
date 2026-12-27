@@ -475,6 +475,9 @@ int main(int argc, char **argv)
         InitGame();
         Computer = EMPTY;
         MaxTime  = 10000;  /* 10 sec */
+        MaxMoves = 1;      /* was uninitialized: MaxTime per move */
+        TimeInc  = 0;      /* was uninitialized */
+        TimeLeft = MaxTime; /* allow "go" before the first "new" */
         MaxDepth = 30;     /* maximum depth of your search */
 
         for (;;) {
@@ -557,9 +560,11 @@ int main(int argc, char **argv)
 			continue;
                 }
                 if (!strcmp(command, "memory")) {
-                        int mem, mask;
-			sscanf(line+6, "%d", &mem); mem = (mem*1024*1024)/12; // max nr of hash entries
-			mask = 0x7FFFFFFF; while(mask > mem) mask >>= 1;
+                        int mem = -1, mask; long long entries;
+			sscanf(line+6, "%d", &mem); if(mem < 0) continue;
+			entries = (long long)mem*1024*1024/12; // max nr of hash entries (64 bit: no overflow)
+			mask = 0x3FFFFFF; while(mask > entries) mask >>= 1;
+			if(mask < 1) mask = 1; // 'memory 0' would index outside the table
 			if(mask != U) {
 			    free(A); U = mask;
 			    A = (struct _ *) calloc(U+1, sizeof(struct _));

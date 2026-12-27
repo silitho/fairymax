@@ -259,3 +259,8 @@
           * Fix out-of-bounds reads of the piece values
           * Report stalemate after a go command in a stalemate position
           * Fix formatting errors in the man page
+
+27/12/2026 Version 5.0b-3 (fork silitho/fairymax)
+          * MaxQi: memory command no longer hangs for 2048 MB, and
+          memory 0 no longer crashes
+          * MaxQi: initialize MaxMoves, TimeInc and TimeLeft
