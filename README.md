@@ -79,7 +79,9 @@ This table applies to normal chess from the initial position. Variants and posit
 | `edit` | set up a position (see below) |
 | `memory N` | hash table size in MB |
 | `option Name=Value` | `Resign`, `Resign Threshold`, `Ini File` |
-| `ping N`, `protover N`, `quit` | protocol commands and exit |
+| `ping N` | the engine answers `pong N` |
+| `protover N` | list the protocol features |
+| `quit` | exit |
 
 ## Variants
 
