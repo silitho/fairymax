@@ -632,6 +632,8 @@ int main(int argc, char **argv)
         InitGame();
         Computer = EMPTY;
         MaxTime  = 10000;  /* 10 sec */
+        MaxMoves = 1;      /* was uninitialized: MaxTime per move */
+        TimeInc  = 0;      /* was uninitialized */
         MaxDepth = 30;     /* maximum depth of your search */
 
         for (;;) {
