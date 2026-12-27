@@ -6,7 +6,7 @@ The plain-text [README](README) holds the original notes by H.G. Muller.
 
 ## Play with a graphical interface
 
-You can also play games with Fairy-Max in the browser, without installing anything: [fairymax-playground.silitho.workers.dev](https://fairymax-playground.silitho.workers.dev). Choose Fairy-Max for White or Black in the **New game** dialog, or select it in the **Engine** tab for analysis. There Fairy-Max plays standard chess and Capablanca chess. The source is in [silitho/fairymax-Playground](https://github.com/silitho/fairymax-Playground), a fork of fairyground.
+You can also play games with Fairy-Max in the browser, without installing anything: [fairymax-playground.silitho.workers.dev](https://fairymax-playground.silitho.workers.dev). Choose Fairy-Max for White or Black in the **New game** dialog, or select it in the **Engine** tab for analysis. There Fairy-Max plays standard chess, Capablanca chess and many other variants; the playground README [lists them and the exceptions](https://github.com/silitho/fairymax-Playground#variants-fairy-max-plays). The source is in [silitho/fairymax-Playground](https://github.com/silitho/fairymax-Playground), a fork of fairyground.
 
 ## Build
 
