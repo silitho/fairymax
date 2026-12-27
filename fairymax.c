@@ -21,7 +21,7 @@
      /*****************************************************************/
 
 #define MULTIPATH
-#define VERSION "5.0b"
+#define VERSION "5.0b-1"
 
 #include <stdio.h>
 #include <stdlib.h>

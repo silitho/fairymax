@@ -245,3 +245,8 @@
           * Randomization obeys 'random' command, suppressed in analysis
           * Print mate scores according to new CECP standard
           * pieceToChar strings adapted to new XBoard piece order
+
+27/12/2026 Version 5.0b-1 (fork silitho/fairymax)
+          * Initialize MaxMoves and TimeInc: the engine could resign
+          instead of moving when built with optimization
+          * Option Clear Hash clears the whole hash table

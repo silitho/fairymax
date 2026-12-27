@@ -1,6 +1,6 @@
 # Fairy-Max
 
-Fairy-Max is a small chess and chess-variant engine by H.G. Muller. It speaks the XBoard (WinBoard) protocol and can also be used directly in a terminal. This repository is a fork of [RMKirkpatrick/fairymax](https://github.com/RMKirkpatrick/fairymax), version 5.0b.
+Fairy-Max is a small chess and chess-variant engine by H.G. Muller. It speaks the XBoard (WinBoard) protocol and can also be used directly in a terminal. This repository is a fork of [RMKirkpatrick/fairymax](https://github.com/RMKirkpatrick/fairymax), version 5.0b-1.
 
 The plain-text [README](README) holds the original notes by H.G. Muller.
 
@@ -115,6 +115,8 @@ Ke8
 `fairymax [NUMBER] [INI_FILE]`: the number sets the hash table size (2 to the power of NUMBER entries), the file replaces `fmax.ini`. A variant name cannot be given here. `fairymax -v` prints the version.
 
 ## Changes in this fork
+
+This fork reports the version `5.0b-1`, so it can be told apart from the original `5.0b`. See [changelog](changelog).
 
 `MaxMoves` and `TimeInc` are now initialized. Without this, a build with Apple clang at `-O1` or higher answered `resign { refuses own move }` instead of moving, unless `st` or `level` had been sent first.
 
