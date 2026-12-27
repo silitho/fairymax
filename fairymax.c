@@ -866,7 +866,7 @@ printf("# promo = %d (%c) GT = %d\n", prom, piecename[prom]+'`', GT);
 			if(sscanf(line+7, "Ini File=%s", filename) == 1) {
 				inifile = filename; continue;
 			}
-			if(sscanf(line+7, "Clear Hash%c", &c) == 1) for(i=0; i<=U; i++) A->K = 0;
+			if(sscanf(line+7, "Clear Hash%c", &c) == 1) for(i=0; i<=U; i++) A[i].K = 0;
 			if(sscanf(line+7, "Info%c", &c) == 1) printf("telluser %s\n", info+3);
 			if(sscanf(line+7, "MultiVariation Margin=%d", &margin) == 1) continue;
 			if(sscanf(line+7, "Variant fairy selects=%s", selectedFairy+6) == 1) continue;

@@ -116,7 +116,8 @@ Ke8
 
 `MaxMoves` and `TimeInc` are now initialized. Without this, a build with Apple clang at `-O1` or higher answered `resign { refuses own move }` instead of moving, unless `st` or `level` had been sent first.
 
+`option Clear Hash` now clears the whole hash table, not just its first entry.
+
 ## Known issues
 
-- `option Clear Hash` does not clear the whole table. Restart the engine instead.
 - `telluser variant NAME not supported`: the name is not defined in `fmax.ini`.
